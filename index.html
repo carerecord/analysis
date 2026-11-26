@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Accountability Tracker</title>
+  <meta name="description" content="A free, public dashboard that brings together U.S. healthcare violation data from public government sources into one place.">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #1d2430;
+      --muted: #5b6575;
+      --accent: #0b6e6e;
+      --border: #e3e6eb;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header .wrap { padding-top: 48px; padding-bottom: 40px; }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+    .lede {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    main .wrap { padding-top: 32px; padding-bottom: 48px; }
+
+    /* Report embed: keeps the 1024 x 1060 proportions and scales to screen width */
+    .report {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .report-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1024 / 1060;
+    }
+    .report-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .report-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 10px 2px 0;
+    }
+    .report-note a { color: var(--accent); }
+
+    section.info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .card h2 { font-size: 1.15rem; margin: 0 0 10px; }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 20px; margin: 0; }
+    .card li { margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer .wrap { padding-top: 24px; padding-bottom: 32px; }
+    footer p { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Free public dashboard</p>
+      <h1>Healthcare Accountability Tracker</h1>
+      <p class="lede">
+        Explore U.S. healthcare violation records in one place. This dashboard brings together
+        publicly available government datasets and turns them into clear, searchable figures so
+        patients, families, journalists and researchers can see where problems are reported,
+        how often, and how they change over time.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <div class="report">
+        <div class="report-frame">
+<iframe title="Healthcare Accountability Tracker dashboard" width="600" height="373.5" src="https://app.fabric.microsoft.com/view?r=eyJrIjoiNmNjOTE1YjAtMmIxZS00OGIzLThlNTAtNWNlYjQxN2E0MzI3IiwidCI6Ijg2NzU4NjI5LTkyZjItNDRkNC04ZjAwLTJkZGRhODI0ZDM0NyIsImMiOjZ9&pageName=p01overview" frameborder="0" allowFullScreen="true"></iframe>
+        </div>
+      </div>
+      <p class="report-note">
+        Tip: use the full-screen button in the bottom-right corner of the report for the best view.
+        If the dashboard doesn't load,
+        <a href="https://app.fabric.microsoft.com/view?r=eyJrIjoiY2VjMjEyYTctYThkYS00ZWY4LWI2MzMtYjY5Y2NiNDFmZjEyIiwidCI6Ijg2NzU4NjI5LTkyZjItNDRkNC04ZjAwLTJkZGRhODI0ZDM0NyIsImMiOjZ9" target="_blank" rel="noopener">open it in a new tab</a>.
+      </p>
+
+      <section class="info">
+        <div class="card">
+          <h2>About this dashboard</h2>
+          <p>
+            Healthcare violation data is published by several public agencies, each in its own
+            format and on its own website. This tracker combines those sources into a single set
+            of key indicators so you can compare providers, states and years without digging
+            through raw files.
+          </p>
+          <p>
+            It is an independent, non-commercial project and is free for anyone to use.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Data sources</h2>
+          <ul>
+            <li><a href="https://data.cms.gov/provider-data/" target="_blank" rel="noopener">Nursing home inspections, penalties and hospital quality programs</a> — Centers for Medicare &amp; Medicaid Services (CMS)</li>
+            <li><a href="https://data.cms.gov/" target="_blank" rel="noopener">Medicare provider enrollment and nursing home ownership</a> — CMS</li>
+            <li><a href="https://oig.hhs.gov/exclusions/" target="_blank" rel="noopener">List of Excluded Individuals/Entities</a> — HHS Office of Inspector General</li>
+            <li><a href="https://ocrportal.hhs.gov/ocr/breach/" target="_blank" rel="noopener">HIPAA breach reports</a> — HHS Office for Civil Rights</li>
+            <li><a href="https://www.osha.gov/data" target="_blank" rel="noopener">Workplace safety inspections</a> — U.S. Department of Labor, OSHA</li>
+            <li><a href="https://sam.gov/" target="_blank" rel="noopener">Federal exclusions (SAM.gov)</a> — U.S. General Services Administration</li>
+            <li><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noopener">State population estimates</a> — U.S. Census Bureau</li>
+          </ul>
+          <p style="margin-top:12px;">
+            <!-- Update each time the dashboard data is refreshed. -->
+            Data last updated: <strong>November 2026</strong>
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>How to read the data</h2>
+          <p>
+            Figures reflect what agencies have recorded and published. A reported violation is
+            not always a final finding, and records can be revised or corrected after release.
+            Differences between states or providers can also reflect differences in how often
+            inspections happen and how violations are reported.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        This site is not affiliated with or endorsed by any government agency. All data comes
+        from public sources listed above. For official records, consult the original agency.
+      </p>
+      <p>&copy; <span id="year"></span> Healthcare Accountability Tracker</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
